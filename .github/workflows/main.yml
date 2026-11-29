@@ -23,6 +23,7 @@ jobs:
       - name: Build CDImage
         shell: cmd
         run: |
+          set PATH=%Qt5_Dir%\bin;%Qt5_Dir%\..\Tools\mingw810_32\bin;C:\Windows\System32;C:\Windows
           mkdir build
           cd build
           qmake ..\cdimage.pro
@@ -31,6 +32,7 @@ jobs:
       - name: Package dependencies
         shell: cmd
         run: |
+          set PATH=%Qt5_Dir%\bin;%Qt5_Dir%\..\Tools\mingw810_32\bin;C:\Windows\System32;C:\Windows
           mkdir release_win32
           copy build\release\cdimage.exe release_win32\
           windeployqt release_win32\cdimage.exe
