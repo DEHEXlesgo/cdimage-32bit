@@ -26,6 +26,7 @@ jobs:
         run: |
           for /f "delims=" %%i in ('dir /s /b D:\a\*mingw810_32\bin\g++.exe') do set MINGW32_BIN=%%~dpi
           set PATH=%MINGW32_BIN%;%PATH%
+          powershell -Command "(Get-Content cdimage.pro) -replace 'c\+\+20', 'c++17' | Set-Content cdimage.pro"
           mkdir build
           cd build
           qmake ..\cdimage.pro
