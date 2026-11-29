@@ -18,6 +18,7 @@ jobs:
           host: 'windows'
           target: 'desktop'
           arch: 'win32_mingw81'
+          tools: 'tools_mingw'
           install-deps: 'true'
 
       - name: Build CDImage
