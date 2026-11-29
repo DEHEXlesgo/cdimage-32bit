@@ -26,10 +26,10 @@ jobs:
         run: |
           for /f "delims=" %%i in ('dir /s /b D:\a\*mingw810_32\bin\g++.exe') do set MINGW32_BIN=%%~dpi
           set PATH=%MINGW32_BIN%;%PATH%
-          powershell -Command "(Get-Content cdimage.pro) -replace 'c\+\+20', 'c++17' | Set-Content cdimage.pro"
           mkdir build
           cd build
           qmake ..\cdimage.pro
+          powershell -Command "(Get-Content Makefile.Release) -replace '\+\+2a|\+\+20', '++17' | Set-Content Makefile.Release"
           mingw32-make -j4
 
       - name: Package dependencies
@@ -39,7 +39,10 @@ jobs:
           set PATH=%MINGW32_BIN%;%PATH%
           mkdir release_win32
           copy build\release\cdimage.exe release_win32\
-          windeployqt release_win32\cdimage.exe
+          windeployqt --no-translations --no-opengl-sw release_win32\cdimage.exe
+          copy "%MINGW32_BIN%libgcc_s_dw2-1.dll" release_win32\
+          copy "%MINGW32_BIN%libstdc++-6.dll" release_win32\
+          copy "%MINGW32_BIN%libwinpthread-1.dll" release_win32\
 
       - name: Upload 32-bit build
         uses: actions/upload-artifact@v4
