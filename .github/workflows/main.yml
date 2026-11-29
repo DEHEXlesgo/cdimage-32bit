@@ -1,0 +1,42 @@
+name: Build CDImage 32-bit
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Qt 5.15.2 (32-bit MinGW)
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '5.15.2'
+          host: 'windows'
+          target: 'desktop'
+          arch: 'win32_mingw81'
+          install-deps: 'true'
+
+      - name: Build CDImage
+        shell: cmd
+        run: |
+          mkdir build
+          cd build
+          qmake ..\cdimage.pro
+          mingw32-make -j4
+
+      - name: Package dependencies
+        shell: cmd
+        run: |
+          mkdir release_win32
+          copy build\release\cdimage.exe release_win32\
+          windeployqt release_win32\cdimage.exe
+
+      - name: Upload 32-bit build
+        uses: actions/upload-artifact@v4
+        with:
+          name: cdimage-win32-win7
+          path: release_win32/
